@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>Rival</h1>
+  <h1>full-review</h1>
   <p><strong>Adversarial code review that escapes AI confirmation bias.</strong></p>
   <p>
     <a href="#install"><img src="https://img.shields.io/badge/Claude_Code-skill-8B4789?style=flat-square" alt="Claude Code Skill"></a>
@@ -11,7 +11,19 @@
 
 ---
 
-**You are letting the AI mark its own homework.** When you ask the same LLM that wrote your code to review it, you get a rubber stamp.
+**You are letting the AI mark its own homework.** When you ask the same LLM that wrote your code to review it, you get a rubber stamp — the model is stuck in the same cognitive track that generated the bug in the first place.
+
+## What you get
+
+- **`/full-review <paths>`** — one command, runs on your changed files, emits structured YAML findings (severity S0/S1/S2, file:line, evidence, fix intent)
+- **Round 1: 9-pass unified harness** — one persistent LLM session does taxonomy scan → six focused perspectives (async, silent failure, state, validation, cross-file, observability) → sweep → merge. File context loaded once. Each pass sees what earlier passes found.
+- **Round 2: cross-family review** — if Claude wrote the code, Codex and Gemini review it. Same-family self-review has documented blind spots; cross-family catches the residual ~20%.
+- **Self-improving taxonomy** — ~110 abstract bug patterns at launch. Every bug found becomes a pattern future reviews auto-detect.
+- **Measured 0.80–0.87 recall** on a 15-bug production fixture. vs 0.40 for the "5 parallel specialists" pattern most plugins ship. Two replicas per config, semantic-similarity scoring against bug aliases.
+- **Reproducible benchmark harness** ships in `review_bench/` — bring your own fixtures, run with any LLM via a shell wrapper.
+- **Cross-runtime** — Claude Code plugin AND Codex CLI skill. Same skill dir works for both.
+- **Per-family blind-spot log** (`BLIND_SPOTS.md`) — documents what Claude, Codex, and Gemini empirically miss, so you can pick the right cross-family pairing for your work.
+- **MIT licensed, zero runtime dependencies beyond your LLM CLI.**
 
 ## The problem
 
@@ -23,15 +35,6 @@ Spawning five specialist agents in parallel — one for security, one for logic,
 
 The fix is not more reviewers. It is **stateful adversarial interrogation**. One LLM session, nine sequential passes, then a cross-family check by a model that did not write the code.
 
-## What you get
-
-- **Round 1 — Author self-review.** A nine-pass sequential harness forces the model to reason across the whole diff. Taxonomy scan → six focused perspectives (async, silent failure, state, validation, cross-file, observability) → final sweep → merge.
-- **Round 2 — Cross-family review.** If Claude wrote the code, Codex and Gemini tear it down. If Codex wrote it, Claude reviews. Confirmation bias broken by construction.
-- **Self-improving taxonomy.** Every bug pattern the reviewer learns gets appended to `TAXONOMY.md`. Future reviews apply it automatically. ~110 patterns at launch and growing per run.
-- **Cross-runtime.** Works natively as a Claude Code plugin and as a Codex CLI skill.
-- **Reproducible benchmark.** `review_bench/` ships with the tool. Bring your own fixtures, verify the numbers on your own code, with your own model.
-- MIT licensed.
-
 ## The numbers
 
 Measured against a 15-bug production fixture (S0/S1 severity, real bugs from a fix commit, not synthetic), two independent replicas per configuration:
@@ -42,7 +45,7 @@ Measured against a 15-bug production fixture (S0/S1 severity, real bugs from a f
 | Single monolithic prompt                | 0.35       |
 | Single-shot checklist (taxonomy inline) | 0.53       |
 | 2 agents, union of findings             | 0.67       |
-| **Rival — unified 9-pass harness**      | **0.80–0.87** |
+| **full-review — unified 9-pass harness** | **0.80–0.87** |
 
 The jump from 0.53 to 0.80+ is not a bigger model. It is a persistent session that lets the reviewer build a mental model of the change before judging it.
 
@@ -64,6 +67,28 @@ For Codex CLI:
 ```bash
 git clone https://github.com/Oldrich333/full-review ~/.codex/skills/full-review
 ```
+
+## Output format
+
+Findings are emitted as structured YAML, one entry per issue:
+
+```yaml
+findings:
+  - id: F-001
+    file: path/to/module.py
+    line_range: [128, 142]
+    severity: S0           # S0 = correctness, S1 = quality, S2 = hygiene
+    confidence: 0.9        # 0.0–1.0, filter by threshold
+    symptom: One-line summary of what goes wrong
+    invariant_violated: |
+      The rule the code breaks, stated positively
+    evidence: |
+      Concrete reasoning chain — how the failure triggers
+    patch_intent: One-line description of the fix
+    taxonomy_hit: DOM-001  # which taxonomy pattern matched (when applicable)
+```
+
+Drop findings below your confidence threshold (default 0.7). Full audit log including below-threshold findings stored in the result directory.
 
 ## The journey
 
@@ -107,14 +132,14 @@ review_bench/                     reproducible benchmark harness
 .claude-plugin/marketplace.json   plugin marketplace entry
 ```
 
-## Companion: Waypoint
+## Companion: ax-headers
 
-Rival pairs with [Waypoint](https://github.com/Oldrich333/ax-headers) — a single-line machine-readable header on every Python file that cuts AI context bloat by 30 %. Rival automatically surfaces header drift during review. Neither depends on the other.
+Pairs with [ax-headers](https://github.com/Oldrich333/ax-headers) — a one-line machine-readable header on every Python file that cuts AI context bloat by ~30 %. full-review automatically surfaces header drift during review. Neither depends on the other.
 
 ## License
 
-MIT. If Rival catches bugs on your codebase, file an issue with the numbers — helps calibrate the taxonomy for everyone.
+MIT. If full-review catches bugs on your codebase, file an issue with the numbers — helps calibrate the taxonomy for everyone.
 
 ## Built by
 
-[@Oldrich333](https://github.com/Oldrich333). Part of the Hive AI ecosystem alongside [raisin](https://github.com/Oldrich333/raisin) (dense Python for LLMs) and [Waypoint](https://github.com/Oldrich333/ax-headers).
+[@Oldrich333](https://github.com/Oldrich333). Part of the Hive AI ecosystem alongside [raisin](https://github.com/Oldrich333/raisin) (dense Python for LLMs) and [ax-headers](https://github.com/Oldrich333/ax-headers).
