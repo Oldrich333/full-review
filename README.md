@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="full-review — adversarial code review for Claude Code and Codex CLI" width="100%" />
+</p>
+
 <div align="center">
   <h1>full-review</h1>
   <p><strong>Adversarial code review that escapes AI confirmation bias.</strong></p>
