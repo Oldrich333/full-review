@@ -1,0 +1,17 @@
+# Main matrix — hunt for "which model × strategy catches all 14 librarian bugs"
+# 6 strategies × 3 models × 2 replicas = 36 runs
+# + multi-run union and multi-model union computed from the results
+fixtures:
+  - librarian_ce7e89d
+strategies:
+  - free_form
+  - forced_enumeration
+  - negative_space
+  - two_pass
+  - checklist
+  - invariant_first
+models:
+  - codex_high
+  - claude_sonnet
+  - gemini_flash
+replicas: 2

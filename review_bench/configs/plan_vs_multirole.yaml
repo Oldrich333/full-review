@@ -1,0 +1,10 @@
+# Test user's hypothesis: model plans its own TODO then executes vs explicit multi-role.
+# Both on codex_high (winner from main matrix). 2 replicas for variance.
+fixtures:
+  - librarian_ce7e89d
+strategies:
+  - plan_and_execute
+  - multi_role
+models:
+  - codex_high
+replicas: 2

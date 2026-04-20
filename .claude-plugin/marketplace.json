@@ -1,0 +1,34 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "full-review",
+  "owner": {
+    "name": "Oldrich333",
+    "url": "https://github.com/Oldrich333"
+  },
+  "metadata": {
+    "version": "4.0.0",
+    "description": "🔍 Code review skill — unified_harness reviewer (9-turn persistent LLM session) + 2-round workflow. Measured 0.80-0.87 recall vs 0.40 for parallel-specialist baselines."
+  },
+  "plugins": [
+    {
+      "name": "full-review",
+      "version": "4.0.0",
+      "description": "Code review via a single persistent LLM session doing taxonomy scan + 6 focused perspectives + sweep + merge. Triggers on /full-review or phrases like 'review the code'. Two-round workflow: author R1 self-review, then cross-family R2. Validated against 15-bug benchmark: 0.80-0.87 recall.",
+      "category": "code-quality",
+      "source": "./plugins/full-review",
+      "homepage": "https://github.com/Oldrich333/full-review",
+      "keywords": [
+        "code-review",
+        "llm",
+        "claude",
+        "codex",
+        "bug-detection",
+        "taxonomy",
+        "cross-family-review",
+        "unified-harness",
+        "async-bugs",
+        "silent-failures"
+      ]
+    }
+  ]
+}

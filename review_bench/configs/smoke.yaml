@@ -1,0 +1,10 @@
+# Smoke plan — small fixture, 2 strategies × 2 models × 1 replica = 4 jobs
+fixtures:
+  - dlq_urgency_067ec69
+strategies:
+  - free_form
+  - forced_enumeration
+models:
+  - codex_high
+  - gemini_flash
+replicas: 1

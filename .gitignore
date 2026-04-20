@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.cache/
+.coverage
+.coverage.*
+review_bench/results/
+review_bench/fixtures/*/
+!review_bench/fixtures/README.md
+*.session
+.DS_Store

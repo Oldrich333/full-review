@@ -1,0 +1,13 @@
+# Simulate what /full-review skill does today.
+# 4 reviewer prompts (extracted from skill) × codex_high × 2 replicas = 8 runs.
+# Then union of all 4 prompts = simulation of /full-review phase-1 output.
+fixtures:
+  - librarian_ce7e89d
+strategies:
+  - fr_logic
+  - fr_silent_failure
+  - fr_independent
+  - fr_security
+models:
+  - codex_high
+replicas: 2

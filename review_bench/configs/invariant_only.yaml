@@ -1,0 +1,10 @@
+# Rerun just invariant_first for all 3 models × 2 replicas
+fixtures:
+  - librarian_ce7e89d
+strategies:
+  - invariant_first
+models:
+  - codex_high
+  - claude_sonnet
+  - gemini_flash
+replicas: 2

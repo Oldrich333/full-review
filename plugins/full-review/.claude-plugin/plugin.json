@@ -1,0 +1,19 @@
+{
+  "name": "full-review",
+  "version": "4.0.0",
+  "description": "🔍 Code review via unified_harness (9-turn persistent LLM session). 0.80-0.87 recall on benchmark. Triggers on /full-review.",
+  "author": {
+    "name": "Oldrich333",
+    "url": "https://github.com/Oldrich333"
+  },
+  "homepage": "https://github.com/Oldrich333/full-review",
+  "keywords": [
+    "code-review",
+    "llm",
+    "claude",
+    "codex",
+    "bug-detection",
+    "taxonomy",
+    "unified-harness"
+  ]
+}

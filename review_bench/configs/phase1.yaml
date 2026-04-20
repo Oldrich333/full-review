@@ -1,0 +1,17 @@
+# Phase-1 plan — all 3 fixtures × 4 strategies × 4 models × 2 replicas = 96 jobs.
+# Keep parallel ≤ 2 to protect quotas (Codex + Gemini separate, Claude main).
+fixtures:
+  - dlq_urgency_067ec69
+  - librarian_ce7e89d
+  - pkt_async_51d20e0
+strategies:
+  - free_form
+  - forced_enumeration
+  - negative_space
+  - two_pass
+models:
+  - codex_high
+  - codex_spark
+  - gemini_flash
+  - claude_sonnet
+replicas: 2
